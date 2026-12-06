@@ -28,3 +28,6 @@ Thumbs.db
 
 # Local IDE settings
 .vscode/
+
+# Microsoft Office temporary files
+~$*
