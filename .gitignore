@@ -1,4 +1,4 @@
-# Python virtual environment
+# Python virtual environments
 .venv/
 venv/
 
@@ -12,14 +12,19 @@ __pycache__/
 .env.*
 !.env.example
 
-# Generated synthetic data
-data/synthetic/*
+# External source data
+/data/public/*.xlsx
+
+# Generated datasets
+/data/processed/
+/data/synthetic/
+
+# Microsoft Office temporary files
+~$*
 
 # Temporary files
 *.tmp
 *.log
-
-# Power BI temporary files
 *.pbix.tmp
 
 # Operating system files
@@ -28,6 +33,3 @@ Thumbs.db
 
 # Local IDE settings
 .vscode/
-
-# Microsoft Office temporary files
-~$*
