@@ -1,0 +1,30 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+
+# Generated synthetic data
+data/synthetic/*
+
+# Temporary files
+*.tmp
+*.log
+
+# Power BI temporary files
+*.pbix.tmp
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Local IDE settings
+.vscode/
