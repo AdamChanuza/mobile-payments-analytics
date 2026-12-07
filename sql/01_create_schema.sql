@@ -1,24 +1,8 @@
-
 /*
-============================================================
-Mobile Payments Analytics
-Database Schema Definition
+Create PostgreSQL tables, keys, constraints and indexes for NBP market
+aggregates and synthetic payment attempts. Reserve analytics for reporting views.
 
 Author: Adam Chanuza
-
-Purpose:
-    Create database schemas, analytical tables,
-    primary keys, foreign keys, constraints and indexes.
-
-Database:
-    PostgreSQL
-
-Data domains:
-    market    - public NBP statistics
-    synthetic - simulated transaction-level data
-    analytics - analytical SQL views
-
-============================================================
 */
 
 

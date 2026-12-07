@@ -1,12 +1,8 @@
-"""
-Mobile Payments Analytics
-Synthetic Dimension Generation
+"""Generate six dimension tables for the synthetic payment simulation.
+
+Write the CSVs to data/synthetic/ for generate_transactions.py.
 
 Author: Adam Chanuza
-
-Purpose:
-    Generate dimension tables for the synthetic
-    transaction data model.
 """
 
 import pandas as pd
@@ -173,7 +169,7 @@ dim_date["year_quarter"] = (
 )
 
 
-# Arrange columns in a logical order.
+# Match the CSV column order used by the PostgreSQL load.
 
 dim_date = dim_date[[
     "date_id",
@@ -491,5 +487,5 @@ print(f"Total dimension records: {total_records:,}")
 print(f"Random seed: {RANDOM_SEED}")
 print(f"Output directory: {OUTPUT_DIR}")
 
-print("\nAll dimension datasets exported successfully.")
+print("\nDimension CSVs written.")
 print("=" * 60)

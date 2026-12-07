@@ -1,3 +1,4 @@
+-- Summary checks for the loaded datasets.
 SELECT
     COUNT(*) AS transaction_attempts,
 

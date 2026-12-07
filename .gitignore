@@ -11,13 +11,31 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+*.pem
+*.key
 
 # External source data
-/data/public/*.xlsx
+/data/public/
 
 # Generated datasets
 /data/processed/
 /data/synthetic/
+/data/sample/
+
+# Local Power BI artifacts and backup copies
+*.pbix
+*.pbit
+*.abf
+*.bak
+*.backup
+*.dump
+/backups/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
 
 # Microsoft Office temporary files
 ~$*

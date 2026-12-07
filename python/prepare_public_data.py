@@ -1,23 +1,9 @@
+"""Reshape and reconcile quarterly BLIK statistics published by NBP.
 
-"""
-Mobile Payments Analytics
-Public Data Preparation
+Read data/public/BLIK.xlsx and write the market tables and reconciliation
+results to data/processed/.
 
 Author: Adam Chanuza
-
-Purpose:
-    Extract, transform and validate quarterly BLIK statistics
-    published by the National Bank of Poland (NBP).
-
-Input:
-    data/public/BLIK.xlsx
-
-Output:
-    data/processed/market_statistics.csv
-    data/processed/market_channels.csv
-    data/processed/market_weekdays.csv
-    data/processed/market_reconciliation.csv
-    data/processed/weekday_reconciliation.csv
 """
 
 import pandas as pd
@@ -125,9 +111,7 @@ print("=" * 60)
 
 # Granularity: one record per quarter.
 #
-# Extract the fundamental transaction indicators.
-# Average values and growth rates will be calculated
-# separately using SQL and DAX.
+# Read the reported counts and values. SQL and DAX calculate derived metrics.
 
 market_statistics = pd.DataFrame({
     "year": years,
@@ -353,9 +337,7 @@ reconciliation["count_check"] = (
     reconciliation["count_difference"].eq(0)
 )
 
-# Monetary differences of up to PLN 1.00 are accepted.
-# This is a project-specific analytical tolerance,
-# not an official NBP validation standard.
+# Allow a difference of up to PLN 1.00 when reconciling values.
 
 reconciliation["value_check"] = (
     reconciliation["value_difference"].abs()
@@ -656,5 +638,5 @@ print(
 print(f"Weekday quality exceptions: {len(weekday_exceptions)}")
 
 print(f"\nOutput directory: {OUTPUT_DIR}")
-print("All public datasets exported successfully.")
+print("Market and reconciliation CSVs written.")
 print("=" * 60)

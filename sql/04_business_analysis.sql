@@ -1,24 +1,8 @@
-
 /*
-============================================================
-Mobile Payments Analytics
-Business and Operational Analysis
+Analyze NBP market aggregates and synthetic payment attempts.
+The operational queries describe the simulation.
 
 Author: Adam Chanuza
-
-Purpose:
-    Analyze public mobile payment market statistics and
-    synthetic transaction-level data using SQL.
-
-Data domains:
-    market    - actual public NBP statistics
-    synthetic - fictional transaction-level data
-
-Disclaimer:
-    Synthetic operational metrics do not represent
-    actual BLIK system performance.
-
-============================================================
 */
 
 
@@ -31,11 +15,7 @@ Disclaimer:
 -- 1. QUARTERLY MARKET GROWTH
 -- =========================================================
 
--- Business question:
--- How quickly is the mobile payment market growing?
---
--- Calculate quarter-over-quarter and year-over-year
--- transaction volume growth.
+-- Measure quarterly and annual growth in reported BLIK volume.
 
 WITH quarterly_growth AS (
 
@@ -103,9 +83,7 @@ ORDER BY year, quarter;
 -- 2. PAYMENT CHANNEL MARKET SHARE
 -- =========================================================
 
--- Business question:
--- Which payment channels contribute most to market volume
--- and how has the payment structure changed over time?
+-- Calculate each payment channel's share of quarterly BLIK volume and value.
 
 SELECT
     c.year,
@@ -148,8 +126,7 @@ ORDER BY
 -- 3. LATEST QUARTER CHANNEL RANKING
 -- =========================================================
 
--- Business question:
--- Which channels dominate the latest available quarter?
+-- Rank payment channels by volume in the latest quarter.
 
 WITH latest_period AS (
 
@@ -195,8 +172,7 @@ ORDER BY volume_rank;
 -- 4. CONTACTLESS PAYMENT ADOPTION
 -- =========================================================
 
--- Business question:
--- How has the adoption of contactless payments evolved?
+-- Track the share of BLIK volume from contactless payments.
 
 SELECT
     c.year,
@@ -226,11 +202,7 @@ ORDER BY c.year, c.quarter;
 -- 5. WEEKDAY TRANSACTION PATTERNS
 -- =========================================================
 
--- Business question:
--- Which weekdays account for the highest transaction shares?
---
--- Exclude quarters that failed weekday reconciliation.
--- Calculate a transaction-volume-weighted average share.
+-- Weight weekday shares by transaction volume across quarters that passed reconciliation.
 
 SELECT
     w.weekday_id,
@@ -273,9 +245,7 @@ ORDER BY w.weekday_id;
 -- 6. OVERALL BUSINESS KPIs
 -- =========================================================
 
--- Business question:
--- What are the overall transaction volume, value
--- and operational success indicators?
+-- Summarize synthetic payment attempts, successful value and completion rates.
 
 SELECT
     COUNT(*) AS transaction_attempts,
@@ -324,8 +294,7 @@ FROM synthetic.fact_transactions;
 -- 7. MONTHLY TRANSACTION TREND
 -- =========================================================
 
--- Business question:
--- How are transaction volume and value changing over time?
+-- Compare monthly volumes, values and rates over the simulation.
 
 WITH monthly_metrics AS (
 
@@ -403,9 +372,7 @@ ORDER BY month_start;
 -- 8. PAYMENT CHANNEL PERFORMANCE
 -- =========================================================
 
--- Business question:
--- Which channels generate the highest transaction volume
--- and which demonstrate the best operational performance?
+-- Compare payment channels by volume, success rate and processing time.
 
 SELECT
     c.channel_name,
@@ -456,9 +423,7 @@ ORDER BY transaction_attempts DESC;
 -- 9. FINANCIAL INSTITUTION PERFORMANCE RANKING
 -- =========================================================
 
--- Business question:
--- Which fictional institutions demonstrate the highest
--- transaction success rates and lowest processing times?
+-- Rank simulated institutions by success rate and processing time.
 
 WITH institution_metrics AS (
 
@@ -530,12 +495,10 @@ ORDER BY success_rate_rank;
 
 
 -- =========================================================
--- 10. TRANSACTION FAILURE ROOT CAUSE ANALYSIS
+-- 10. TRANSACTION FAILURE REASONS
 -- =========================================================
 
--- Business question:
--- What are the most common causes of unsuccessful
--- transaction attempts?
+-- Group unsuccessful attempts by their recorded error code.
 
 WITH error_metrics AS (
 
@@ -591,10 +554,7 @@ ORDER BY failure_rank;
 -- 11. PROCESSING TIME DISTRIBUTION
 -- =========================================================
 
--- Business question:
--- What is the distribution of processing times?
---
--- Compare average, median, P95 and P99 latency.
+-- Compare mean, median, P95 and P99 processing times.
 
 SELECT
     COUNT(*) AS transaction_attempts,
@@ -639,8 +599,7 @@ FROM synthetic.fact_transactions;
 -- 12. HOURLY TRANSACTION ACTIVITY
 -- =========================================================
 
--- Business question:
--- When is transaction traffic highest during the day?
+-- Count payment attempts by hour of day.
 
 SELECT
     EXTRACT(
@@ -672,11 +631,7 @@ ORDER BY transaction_hour;
 -- 13. WEEKDAY AND HOURLY ACTIVITY
 -- =========================================================
 
--- Business question:
--- Which combinations of weekdays and hours generate
--- the highest transaction demand?
---
--- Suitable for heatmap visualization.
+-- Count attempts by weekday and hour for a 7 × 24 heatmap.
 
 SELECT
     d.weekday_id,
@@ -719,12 +674,7 @@ ORDER BY
 -- 14. USER SEGMENT ANALYSIS
 -- =========================================================
 
--- Business question:
--- Which user segments generate the highest engagement
--- and successful transaction value?
---
--- Registered users without transactions are preserved
--- using a LEFT JOIN.
+-- Compare activity and successful value by user segment, including inactive users.
 
 WITH user_metrics AS (
 
@@ -795,15 +745,7 @@ ORDER BY transaction_attempts DESC;
 -- 15. OPERATIONAL PERFORMANCE ANOMALIES
 -- =========================================================
 
--- Business question:
--- Can unusual failure rates be detected using historical
--- rolling statistics?
---
--- Compare each institution's daily failure rate against
--- its preceding 30 calendar days.
---
--- A three-standard-deviation threshold is used as
--- an exploratory anomaly detection rule.
+-- Flag elevated failure rates against each institution's preceding 30 calendar days.
 
 WITH daily_metrics AS (
 

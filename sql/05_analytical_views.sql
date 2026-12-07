@@ -1,20 +1,8 @@
-
 /*
-============================================================
-Mobile Payments Analytics
-Analytical Views
+Build reporting views for quarterly NBP statistics, synthetic payment attempts
+and institution-day performance.
 
 Author: Adam Chanuza
-
-Purpose:
-    Provide reusable analytical views for business
-    intelligence, market analysis and operational monitoring.
-
-Disclaimer:
-    Public market statistics and synthetic transaction
-    data represent separate analytical domains.
-
-============================================================
 */
 
 BEGIN;
@@ -150,8 +138,7 @@ JOIN market.weekday_reconciliation AS w
 -- 5. TRANSACTION FACT VIEW
 -- =========================================================
 
--- Preserve transaction-level granularity.
--- Add derived attributes useful for Power BI reporting.
+-- Keep one row per attempt and derive the transaction hour and outcome fields.
 
 CREATE OR REPLACE VIEW analytics.v_transactions AS
 
@@ -301,6 +288,9 @@ anomaly_scores AS (
 
 )
 
+-- Round output values for Power BI's PostgreSQL connector.
+-- The anomaly flag uses unrounded values, and missing baselines remain NULL.
+
 SELECT
     date_id,
     date,
@@ -308,12 +298,34 @@ SELECT
     institution_name,
     transaction_attempts,
     unsuccessful_transactions,
-    failure_rate,
-    baseline_failure_rate,
-    baseline_stddev,
+
+    ROUND(
+        failure_rate,
+        10
+    ) AS failure_rate,
+
+    ROUND(
+        baseline_failure_rate,
+        10
+    ) AS baseline_failure_rate,
+
+    ROUND(
+        baseline_stddev,
+        10
+    ) AS baseline_stddev,
+
     baseline_days,
-    failure_z_score,
-    avg_processing_time_ms,
+
+    ROUND(
+        failure_z_score,
+        10
+    ) AS failure_z_score,
+
+    ROUND(
+        avg_processing_time_ms,
+        4
+    ) AS avg_processing_time_ms,
+
     p95_processing_time_ms,
 
     CASE
@@ -354,3 +366,25 @@ WHERE table_schema = 'analytics'
     AND table_type = 'VIEW'
 
 ORDER BY table_name;
+
+
+-- =========================================================
+-- 9. NUMERIC PRECISION AND ANOMALY VERIFICATION
+-- =========================================================
+
+SELECT
+    date,
+    institution_name,
+    failure_rate,
+    baseline_failure_rate,
+    baseline_stddev,
+    failure_z_score,
+    anomaly_status
+
+FROM analytics.v_operational_anomalies
+
+WHERE anomaly_status = 'ANOMALY'
+
+ORDER BY failure_z_score DESC
+
+LIMIT 10;

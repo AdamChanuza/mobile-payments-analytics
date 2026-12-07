@@ -1,32 +1,9 @@
+"""Inspect the quarterly BLIK workbook published by NBP.
 
-"""
-Mobile Payments Analytics
-Public Data Exploration
+Print its worksheet names, reporting periods, missing values and source rows.
+Read data/public/BLIK.xlsx without writing files.
 
 Author: Adam Chanuza
-
-Purpose:
-    Perform an initial exploratory data analysis (EDA)
-    of quarterly BLIK statistics published by the
-    National Bank of Poland (NBP).
-
-Objectives:
-    - Inspect the structure of the original Excel workbook.
-    - Identify available worksheets and reporting periods.
-    - Examine available transaction indicators.
-    - Inspect data types and missing values.
-    - Identify source rows required for data transformation.
-
-Input:
-    data/public/BLIK.xlsx
-
-Output:
-    Exploratory analysis results displayed in the console.
-
-Note:
-    This script does not modify or export source data.
-    Data transformation is performed separately in
-    prepare_public_data.py.
 """
 
 from pathlib import Path
@@ -56,8 +33,6 @@ print("=" * 60)
 
 print(f"Source file: {FILE_PATH}")
 print(f"File exists: {FILE_PATH.exists()}")
-
-# Stop execution if the required source file is unavailable.
 
 if not FILE_PATH.is_file():
     raise FileNotFoundError(
@@ -218,6 +193,6 @@ print(f"Total cells: {total_cells:,}")
 print(f"Missing cells: {missing_cells:,}")
 print(f"Missing cell percentage: {missing_percentage:.2f}%")
 
-print("\nPublic data exploration completed successfully.")
+print("\nWorkbook inspection complete.")
 print("The original source workbook remains unchanged.")
 print("=" * 60)

@@ -1,24 +1,8 @@
-
 /*
-============================================================
-Mobile Payments Analytics
-Database Data Import
+Load the market and synthetic CSVs with psql from the repository root.
+Run 01_create_schema.sql and generate the CSVs first. Use empty target tables.
 
 Author: Adam Chanuza
-
-Purpose:
-    Import public market statistics and synthetic transaction
-    datasets into PostgreSQL using client-side file access.
-
-Execution:
-    Run using psql from the project root directory.
-
-Prerequisites:
-    - Execute 01_create_schema.sql.
-    - Generate all CSV files using Python scripts.
-    - Target tables must be empty.
-
-============================================================
 */
 
 \set ON_ERROR_STOP on

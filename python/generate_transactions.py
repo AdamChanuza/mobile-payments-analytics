@@ -1,29 +1,10 @@
+"""Generate 500,000 synthetic payment attempts using a fixed seed.
 
-"""
-Mobile Payments Analytics
-Synthetic Transaction Generation
+Read the six dimension CSVs in data/synthetic/ and write fact_transactions.csv
+to the same directory. The simulated incidents and operational metrics
+describe fictional institutions.
 
 Author: Adam Chanuza
-
-Purpose:
-    Generate 500,000 reproducible synthetic transaction attempts
-    for business intelligence and operational analytics.
-
-Input:
-    data/synthetic/dim_channel.csv
-    data/synthetic/dim_status.csv
-    data/synthetic/dim_error_code.csv
-    data/synthetic/dim_date.csv
-    data/synthetic/dim_institution.csv
-    data/synthetic/dim_user.csv
-
-Output:
-    data/synthetic/fact_transactions.csv
-
-Disclaimer:
-    All generated transactions, operational metrics, probabilities
-    and simulated incidents are fictional. They do not represent
-    actual BLIK transaction-level data or internal system metrics.
 """
 
 from pathlib import Path
@@ -182,8 +163,7 @@ INSTITUTION_LATENCY_MULTIPLIERS = {
     10: 1.15
 }
 
-# Fictional operational incidents.
-# Each incident affects a selected institution and period.
+# Each simulated incident increases the failure probability and latency for one institution.
 
 INCIDENTS = [
     {
@@ -258,7 +238,7 @@ print(f"Calendar days: {len(dim_date):,}")
 print(f"Institutions: {len(dim_institution):,}")
 print(f"Users: {len(dim_user):,}")
 
-print("\nDimension tables loaded successfully.")
+print("\nDimension tables loaded.")
 
 
 # ============================================================
@@ -338,7 +318,7 @@ transaction_dates = rng.choice(
 
 transaction_dates = pd.to_datetime(transaction_dates)
 
-print("Transaction dates generated successfully.")
+print("Transaction dates generated.")
 
 
 # ============================================================
@@ -382,7 +362,7 @@ fact_transactions["date_id"] = (
     .astype(int)
 )
 
-print("Transaction timestamps generated successfully.")
+print("Transaction timestamps generated.")
 
 
 # ============================================================
@@ -417,8 +397,7 @@ assigned_user_ids = np.empty(
     dtype=np.int64
 )
 
-# Group transaction positions by date to efficiently
-# sample eligible users for each individual day.
+# Group transactions by date so each draw uses the eligible users for that day.
 
 transaction_date_series = (
     fact_transactions["transaction_timestamp"]
@@ -472,8 +451,8 @@ fact_transactions["institution_id"] = (
     .astype(int)
 )
 
-print("Users assigned successfully.")
-print("Financial institutions assigned successfully.")
+print("Users assigned.")
+print("Financial institutions assigned.")
 
 
 # ============================================================
@@ -515,7 +494,7 @@ for year, probabilities in CHANNEL_PROBABILITIES.items():
 
 fact_transactions["channel_id"] = assigned_channels
 
-print("Payment channels assigned successfully.")
+print("Payment channels assigned.")
 
 
 # ============================================================
@@ -575,7 +554,7 @@ fact_transactions["amount"] = np.round(
 
 fact_transactions["currency"] = CURRENCY
 
-print("Transaction amounts generated successfully.")
+print("Transaction amounts generated.")
 
 
 # ============================================================
@@ -735,7 +714,7 @@ transaction_statuses[incident_failure_mask] = rng.choice(
 
 fact_transactions["status_id"] = transaction_statuses
 
-print("Transaction statuses generated successfully.")
+print("Transaction statuses generated.")
 
 
 # ============================================================
@@ -775,7 +754,7 @@ error_codes[transaction_statuses == 5] = 6
 
 fact_transactions["error_code_id"] = error_codes
 
-print("Error codes assigned successfully.")
+print("Error codes assigned.")
 
 
 # ============================================================
@@ -841,7 +820,7 @@ fact_transactions["processing_time_ms"] = (
     .astype(int)
 )
 
-print("Processing times generated successfully.")
+print("Processing times generated.")
 
 
 # ============================================================
@@ -1349,5 +1328,5 @@ print(
 print("Data quality validation: PASSED")
 print(f"Output file size: {file_size_mb:.2f} MB")
 
-print("\nSynthetic transaction generation completed successfully.")
+print("\nSynthetic transaction generation completed.")
 print("=" * 60)
